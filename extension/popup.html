@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScanlationTron</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 400px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    .container {
+      padding: 16px;
+      background: #fff;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .header {
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #d39e00;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      color: #d39e00;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .url-display {
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 10px;
+      margin-bottom: 12px;
+      word-break: break-all;
+      font-size: 12px;
+      color: #555;
+      max-height: 60px;
+      overflow-y: auto;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #333;
+    }
+
+    input[type="text"],
+    input[type="url"] {
+      width: 100%;
+      padding: 8px;
+      font-size: 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+
+    input[type="text"]:focus,
+    input[type="url"]:focus {
+      outline: none;
+      border-color: #d39e00;
+      box-shadow: 0 0 0 2px rgba(211, 158, 0, 0.1);
+    }
+
+    .button-group {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    button {
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: #d39e00;
+      color: #000;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #b8860f;
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: #e9ecef;
+      color: #333;
+    }
+
+    .btn-secondary:hover {
+      background: #dee2e6;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status-section {
+      background: #f0f8ff;
+      border: 1px solid #b3d9ff;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .status-section.active {
+      display: block;
+    }
+
+    .status-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #0066cc;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .status-value {
+      font-size: 12px;
+      color: #333;
+      margin-bottom: 8px;
+      word-break: break-all;
+      font-family: monospace;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #ddd;
+      border-radius: 3px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #0066cc;
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    .error-section {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 12px;
+      display: none;
+      color: #856404;
+      font-size: 12px;
+    }
+
+    .error-section.active {
+      display: block;
+    }
+
+    .error-icon {
+      font-weight: bold;
+      margin-right: 4px;
+    }
+
+    .success-section {
+      background: #d4edda;
+      border: 1px solid #28a745;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 12px;
+      display: none;
+      color: #155724;
+      font-size: 12px;
+    }
+
+    .success-section.active {
+      display: block;
+    }
+
+    .success-icon {
+      font-weight: bold;
+      margin-right: 4px;
+    }
+
+    .link-button {
+      display: inline-block;
+      color: #0066cc;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .link-button:hover {
+      color: #0052a3;
+    }
+
+    .footer {
+      padding: 12px 16px;
+      background: #fafafa;
+      border-top: 1px solid #e0e0e0;
+      font-size: 11px;
+      color: #666;
+    }
+
+    .footer a {
+      color: #0066cc;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .settings-link {
+      display: inline-block;
+      color: #0066cc;
+      text-decoration: none;
+      font-size: 11px;
+      margin-right: 12px;
+    }
+
+    .settings-link:hover {
+      text-decoration: underline;
+    }
+
+    .disclaimer-notice {
+      background: #f8d7da;
+      border: 1px solid #f5c6cb;
+      border-radius: 4px;
+      padding: 8px;
+      margin-top: 12px;
+      font-size: 11px;
+      color: #721c24;
+    }
+
+    .disclaimer-link {
+      color: #721c24;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .disclaimer-link:hover {
+      color: #500f15;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 2px solid rgba(0, 102, 204, 0.3);
+      border-top-color: #0066cc;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📖 ScanlationTron</h1>
+      <p>OCR & Translate Manga/Manhwa</p>
+    </div>
+
+    <div id="initial-view">
+      <div class="url-display" id="urlDisplay">
+        Loading page URL...
+      </div>
+
+      <div class="form-group">
+        <label for="serverUrl">Server URL</label>
+        <input
+          type="url"
+          id="serverUrl"
+          placeholder="http://localhost:3000"
+          value="http://localhost:3000"
+        >
+      </div>
+
+      <div class="button-group">
+        <button id="submitBtn" class="btn-primary">Submit for Translation</button>
+        <button id="settingsBtn" class="btn-secondary">⚙ Settings</button>
+      </div>
+
+      <div class="disclaimer-notice">
+        <strong>⚠ Legal Reminder:</strong>
+        You are responsible for lawful use. See
+        <span class="disclaimer-link" id="disclaimerLink">disclaimer</span>.
+      </div>
+    </div>
+
+    <div id="status-view" style="display: none;">
+      <div class="status-section active">
+        <div class="status-label">Job Status</div>
+        <div class="status-value">
+          <span class="spinner"></span><span id="statusText">Queued...</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div style="font-size: 11px; color: #666; text-align: right;">
+          <span id="progressPercent">0</span>%
+        </div>
+      </div>
+
+      <div class="error-section" id="errorSection">
+        <div class="error-icon">❌</div>
+        <span id="errorText"></span>
+      </div>
+
+      <div class="success-section" id="successSection">
+        <div class="success-icon">✓</div>
+        <span id="successText"></span>
+      </div>
+
+      <div style="margin-top: 12px;">
+        <button id="viewerBtn" class="btn-primary" style="display: none;">
+          📂 Open Viewer
+        </button>
+        <button id="resetBtn" class="btn-secondary" style="display: none;">
+          Submit Another
+        </button>
+      </div>
+    </div>
+
+    <div id="settings-view" style="display: none;">
+      <div style="margin-bottom: 12px;">
+        <label for="settingsServerUrl">ScanlationTron Server URL</label>
+        <input
+          type="url"
+          id="settingsServerUrl"
+          placeholder="http://localhost:3000"
+        >
+        <div style="font-size: 11px; color: #666; margin-top: 4px;">
+          Default: http://localhost:3000
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button id="saveSettingsBtn" class="btn-primary">Save Settings</button>
+        <button id="resetSettingsBtn" class="btn-secondary">Cancel</button>
+      </div>
+
+      <div id="settingsSaved" style="display: none; margin-top: 12px; padding: 8px; background: #d4edda; border: 1px solid #28a745; border-radius: 4px; color: #155724; font-size: 12px;">
+        ✓ Settings saved!
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="settings-link" id="footerSettingsLink">⚙ Settings</span>
+    <a href="http://localhost:3000" target="_blank">Open App</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
